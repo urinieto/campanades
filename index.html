@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Campanades 2027</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="wait">
+
+<svg class="skyline" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Montserrat, and the Sagrada Família -->
+  <path d="M0 300V215Q30 190 52 196Q60 140 84 138Q104 138 110 172Q120 104 148 100Q174 100 180 150Q190 72 220 66Q250 66 256 128Q268 84 292 84Q316 86 322 140Q334 96 358 98Q382 102 386 156Q398 126 420 128Q442 134 448 180Q470 164 492 176Q520 204 600 226Q760 262 900 252Q1000 246 1100 258L1600 262V300Z"/>
+  <g>
+    <path id="tower" d="M-13 262C-13 170-8 110-2 92L-4 84L0 72L4 84L2 92C8 110 13 170 13 262Z" transform="translate(1290)"/>
+    <use href="#tower" x="-34" y="14"/><use href="#tower" x="36" y="-4"/><use href="#tower" x="70" y="12"/>
+    <path d="M1294 262C1296 150 1304 70 1308 40V22H1300V16H1308V6H1314V16H1322V22H1314V40C1318 70 1326 150 1328 262Z"/>
+    <path d="M1236 262V228H1386V262Z"/>
+  </g>
+</svg>
+
+<main id="tower-view">
+  <svg id="clock" viewBox="-500 -500 1000 1000" role="img" aria-label="Rellotge amb dotze grans de raïm"></svg>
+
+  <section id="panel">
+    <div id="live" aria-live="polite">
+      <p id="lead">Falten</p>
+      <p id="big">--:--:--</p>
+      <p id="ca"></p>
+      <p id="en"></p>
+    </div>
+
+    <ol id="plan">
+      <li><time>23:59:09</time><div><b>Els quatre quarts</b><span>Four ding-dongs. Do not eat yet!</span></div></li>
+      <li><time>23:59:27</time><div><b>Les dotze campanades</b><span>One grape per bell, every 3 seconds.</span></div></li>
+      <li><time>00:00:00</time><div><b>Bon any nou!</b><span>The 12th bell is midnight. Hug everyone.</span></div></li>
+    </ol>
+
+    <div id="controls">
+      <button id="btn-sound" class="primary">Activa el so <small>Turn on sound</small></button>
+      <button id="btn-rehearse">Assaig <small>Rehearsal</small></button>
+      <button id="btn-full">Pantalla completa <small>Full screen</small></button>
+    </div>
+
+    <p id="notes"><span id="bcn"></span> Els raïms són tòxics per als gossos: cap per a la Mica! <i>Grapes are toxic to dogs, so none for Mica.</i></p>
+  </section>
+</main>
+
+<div id="finale" hidden>
+  <div class="scene" id="s-boom"><div class="rays"></div><p class="year">2027</p><p class="wish">Bon any nou!</p></div>
+  <div class="scene" id="s-photos">
+    <div class="slot"></div><div class="slot"></div><div class="slot"></div>
+    <div class="lower"><p class="year">2027</p><p class="quote"><b></b><i></i></p></div>
+  </div>
+  <div class="scene" id="s-spectro">
+    <p>Mireu el so… <i>Watch the sound…</i></p>
+    <div class="plate"><img src="assets/mica-melspec.jpg" alt="Espectrograma amb la cara de la Mica"><span></span></div>
+  </div>
+  <div class="scene" id="s-bunch">
+    <div class="words"><p class="year">2027</p><p class="wish">Bon any nou!</p><p class="quote"><b></b><i></i></p></div>
+    <div class="bunch"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M96 110C92 70 96 40 84 6L98 2C108 36 104 70 106 110Z" fill="#7a5a2e"/><path d="M104 62C120 20 160 8 196 22C186 34 190 44 178 50C182 66 168 74 156 70C146 86 120 84 104 62Z" fill="#5f9a3c"/><path d="M106 62C130 48 154 40 180 32" stroke="#3d6d27" stroke-width="3" fill="none"/></svg></div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div id="rehearsal" hidden>Assaig: no és de veritat <button id="btn-exit">Surt <small>Exit rehearsal</small></button></div>
+<button id="btn-late" class="primary" hidden>Activa el so! <small>Sound is off. Click here.</small></button>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
