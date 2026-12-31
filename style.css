@@ -23,7 +23,7 @@ body {
 #lead { font-size: 1.5em; color: var(--foam-dim); }
 #big { font: 400 clamp(60px, min(9.5vw, 19vh), 230px)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #ca { font: 400 2em/1.15 var(--display); color: var(--groc); margin-top: .35em; }
-#en { font-size: 1.2em; margin-top: .3em; }
+#en { font-size: 1.5em; margin-top: .25em; }
 #plan { list-style: none; padding: 0; margin: 4vh 0 0; display: grid; gap: 1.6vh; }
 #plan li { display: grid; grid-template-columns: 6.2em 1fr; align-items: baseline; }
 #plan time { font: 400 1.3em var(--display); color: var(--grape); }
@@ -44,8 +44,8 @@ button.primary.ok { background: none; border-color: var(--grape); color: var(--g
 
 /* from the last minute on, only what matters */
 body:is([data-phase=ready], [data-phase=quarts], [data-phase=hold], [data-phase=bells]) :is(#plan, #controls, #notes) { display: none; }
-body:is([data-phase=ready], [data-phase=quarts], [data-phase=hold], [data-phase=bells]) #ca { font-size: 3.2em; }
-body:is([data-phase=ready], [data-phase=quarts], [data-phase=hold], [data-phase=bells]) #en { font-size: 1.7em; }
+body:is([data-phase=ready], [data-phase=quarts], [data-phase=hold], [data-phase=bells]) #ca { font-size: 3em; }
+body:is([data-phase=ready], [data-phase=quarts], [data-phase=hold], [data-phase=bells]) #en { font-size: 2.5em; line-height: 1.2; }
 body[data-phase=bells] #big { font-size: min(34vw, 48vh); color: var(--grape); line-height: .9; }
 body[data-phase=quarts] #big { color: var(--groc); }
 
@@ -74,8 +74,10 @@ body[data-phase=quarts] #big { color: var(--groc); }
 .scene.on { opacity: 1; visibility: visible; }
 .year { font: 400 40vw/.85 var(--display); color: var(--groc); }
 .wish { font: 400 7vw/1 var(--display); }
+.wish small { display: block; font-size: .55em; margin-top: .35em; }
+#s-boom .wish { text-align: center; }
 .quote b { display: block; font: 400 1.9em/1.2 var(--display); }
-.quote i { font-size: 1.15em; font-style: normal; opacity: .85; }
+.quote i { font-size: 1.5em; font-style: normal; }
 
 #s-boom { display: grid; place-content: center; justify-items: center; }
 #s-boom.on .year { animation: slam .55s cubic-bezier(.2, 1.4, .4, 1); }

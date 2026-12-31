@@ -93,12 +93,12 @@ const passed = (list, t) => list.filter((x) => t >= x).length;
 function script(t) {
   const q = passed(QUARTS, t), b = passed(BELLS, t);
   if (t >= 0) return { phase: 'party' };
-  if (b) return { phase: 'bells', lead: 'Campanada', big: b, ca: 'Menja un gra de raïm!', en: 'Eat one grape!' };
-  if (t >= QUARTS[3] + 2.6) return { phase: 'hold', lead: 'Ara venen les bones', big: countdown(t), ca: 'Primer gra a la mà!', en: 'First grape in hand. The next bell counts!' };
-  if (q) return { phase: 'quarts', lead: 'Només són els quarts', big: ['1r', '2n', '3r', '4t'][q - 1] + ' quart', ca: 'No mengeu encara!', en: `Quarter chime ${q} of 4. Don’t eat yet!` };
-  if (t >= -60) return { phase: 'ready', lead: 'Falten', big: countdown(t), ca: 'Atenció als quarts!', en: 'Four ding-dongs come first. Don’t eat on those.' };
-  if (t >= -300) return { phase: 'wait', lead: 'Falten', big: countdown(t), ca: 'Teniu els dotze grans de raïm?', en: 'Everyone needs 12 grapes. Now!' };
-  return { phase: 'wait', lead: 'Falten', big: countdown(t), ca: 'per al 2027', en: 'until 2027' };
+  if (b) return { phase: 'bells', lead: 'Campanada · Bell', big: b, ca: 'Menja un gra de raïm!', en: 'Eat one grape!' };
+  if (t >= QUARTS[3] + 2.6) return { phase: 'hold', lead: 'Ara venen les bones · The real ones are next', big: countdown(t), ca: 'Primer gra a la mà!', en: 'First grape in hand!' };
+  if (q) return { phase: 'quarts', lead: 'Només són els quarts · Just the warm-up chimes', big: `Quart ${q}`, ca: 'No mengeu encara!', en: 'Don’t eat yet!' };
+  if (t >= -60) return { phase: 'ready', lead: 'Falten · Time left', big: countdown(t), ca: 'Atenció als quarts!', en: 'Four ding-dongs first. Don’t eat on those!' };
+  if (t >= -300) return { phase: 'wait', lead: 'Falten · Time left', big: countdown(t), ca: 'Teniu els dotze grans de raïm?', en: 'Everyone needs 12 grapes. Now!' };
+  return { phase: 'wait', lead: 'Falten · Time left', big: countdown(t), ca: 'per al 2027', en: 'until 2027' };
 }
 
 const shown = {};
@@ -123,7 +123,7 @@ const QUOTES = [
   ['Un altre any. Tant se val.', 'Another year. Whatever.'],
   ['Dotze grans de raïm i cap per a mi. Típic.', 'Twelve grapes and none for me. Typical.'],
   ['El temps és un cercle. Com el meu llit.', 'Time is a circle. Like my bed.'],
-  ['Res no té sentit. Excepte el pernil.', 'Nothing has meaning. Except ham.'],
+  ['Res no té sentit. Excepte el salmó.', 'Nothing has meaning. Except salmon.'],
   ['Els coets són el buit fent soroll.', 'Fireworks are just the void making noise.'],
   ['Propòsit d’any nou: dormir més.', 'New year’s resolution: sleep more.'],
   ['Us estimo. No ho digueu a ningú.', 'I love you all. Tell no one.'],
@@ -277,7 +277,7 @@ function housekeeping() {
   if (on()) sound.tick(t);
   const b = $('btn-sound');
   b.classList.toggle('ok', on());
-  const label = on() ? 'So activat <small>Click to test the bell</small>' : 'Activa el so <small>Turn on sound</small>';
+  const label = on() ? 'Sound is on <small>So activat. Click to test</small>' : 'Turn on sound <small>Activa el so</small>';
   if (shown.sound !== label) b.innerHTML = shown.sound = label;
   $('btn-late').hidden = on() || t < -600;
   $('btn-rehearse').disabled = realT() > GUARD && realT() < 0;
@@ -306,7 +306,7 @@ function barcelona() {
   const now = new Date(Date.now());
   const hm = now.toLocaleTimeString('ca', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
   const year = now.toLocaleString('en', { timeZone: 'Europe/Madrid', year: 'numeric' });
-  $('bcn').textContent = year === '2027' ? `A Barcelona són les ${hm} i ja són al 2027.` : `A Barcelona són les ${hm}.`;
+  $('bcn').textContent = year === '2027' ? `It’s ${hm} in Barcelona, and already 2027 there!` : `It’s ${hm} in Barcelona.`;
 }
 barcelona(); setInterval(barcelona, 5000);
 $('rehearsal').hidden = !offset;

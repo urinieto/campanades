@@ -25,30 +25,30 @@
 
   <section id="panel">
     <div id="live" aria-live="polite">
-      <p id="lead">Falten</p>
+      <p id="lead">Falten · Time left</p>
       <p id="big">--:--:--</p>
       <p id="ca"></p>
       <p id="en"></p>
     </div>
 
     <ol id="plan">
-      <li><time>23:59:09</time><div><b>Els quatre quarts</b><span>Four ding-dongs. Do not eat yet!</span></div></li>
-      <li><time>23:59:27</time><div><b>Les dotze campanades</b><span>One grape per bell, every 3 seconds.</span></div></li>
-      <li><time>00:00:00</time><div><b>Bon any nou!</b><span>The 12th bell is midnight. Hug everyone.</span></div></li>
+      <li><time>23:59:09</time><div><b>Els quatre quarts · The four quarters</b><span>Four ding-dongs to warn you. Don’t eat yet!</span></div></li>
+      <li><time>23:59:27</time><div><b>Les dotze campanades · The twelve bells</b><span>One grape per bell, every 3 seconds.</span></div></li>
+      <li><time>00:00:00</time><div><b>Bon any nou! · Happy New Year!</b><span>The 12th bell is midnight. Hug everyone.</span></div></li>
     </ol>
 
     <div id="controls">
-      <button id="btn-sound" class="primary">Activa el so <small>Turn on sound</small></button>
-      <button id="btn-rehearse">Assaig <small>Rehearsal</small></button>
-      <button id="btn-full">Pantalla completa <small>Full screen</small></button>
+      <button id="btn-sound" class="primary">Turn on sound <small>Activa el so</small></button>
+      <button id="btn-rehearse">Rehearsal <small>Assaig</small></button>
+      <button id="btn-full">Full screen <small>Pantalla completa</small></button>
     </div>
 
-    <p id="notes"><span id="bcn"></span> Els raïms són tòxics per als gossos: cap per a la Mica! <i>Grapes are toxic to dogs, so none for Mica.</i></p>
+    <p id="notes"><span id="bcn"></span> Grapes are toxic to dogs, so none for Mica! <i>Cap gra de raïm per a la Mica!</i></p>
   </section>
 </main>
 
 <div id="finale" hidden>
-  <div class="scene" id="s-boom"><div class="rays"></div><p class="year">2027</p><p class="wish">Bon any nou!</p></div>
+  <div class="scene" id="s-boom"><div class="rays"></div><p class="year">2027</p><p class="wish">Bon any nou! <small>Happy New Year!</small></p></div>
   <div class="scene" id="s-photos">
     <div class="slot"></div><div class="slot"></div><div class="slot"></div>
     <div class="lower"><p class="year">2027</p><p class="quote"><b></b><i></i></p></div>
@@ -58,15 +58,15 @@
     <div class="plate"><img src="assets/mica-melspec.jpg" alt="Espectrograma amb la cara de la Mica"><span></span></div>
   </div>
   <div class="scene" id="s-bunch">
-    <div class="words"><p class="year">2027</p><p class="wish">Bon any nou!</p><p class="quote"><b></b><i></i></p></div>
+    <div class="words"><p class="year">2027</p><p class="wish">Bon any nou! <small>Happy New Year!</small></p><p class="quote"><b></b><i></i></p></div>
     <div class="bunch"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M96 110C92 70 96 40 84 6L98 2C108 36 104 70 106 110Z" fill="#7a5a2e"/><path d="M104 62C120 20 160 8 196 22C186 34 190 44 178 50C182 66 168 74 156 70C146 86 120 84 104 62Z" fill="#5f9a3c"/><path d="M106 62C130 48 154 40 180 32" stroke="#3d6d27" stroke-width="3" fill="none"/></svg></div>
   </div>
 </div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
-<div id="rehearsal" hidden>Assaig: no és de veritat <button id="btn-exit">Surt <small>Exit rehearsal</small></button></div>
-<button id="btn-late" class="primary" hidden>Activa el so! <small>Sound is off. Click here.</small></button>
+<div id="rehearsal" hidden>Rehearsal: not the real one <button id="btn-exit">Exit <small>Surt</small></button></div>
+<button id="btn-late" class="primary" hidden>Sound is off! Click here <small>Activa el so</small></button>
 
 <script type="module" src="app.js"></script>
 </body>

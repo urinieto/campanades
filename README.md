@@ -8,7 +8,7 @@ A little web app to celebrate New Year's Eve the Catalan way, anywhere in the wo
 
 This serves the page at <http://localhost:2027>, opens it in the browser and keeps the Mac awake. It needs Python 3 and nothing else. On other systems, run `python3 -m http.server 2027` and open that address.
 
-Click **Activa el so** (browsers block sound until you click), and try **Assaig** for a one-minute rehearsal.
+Click **Turn on sound** (browsers block it until you click), and try **Rehearsal** for a one-minute rehearsal.
 
 ## The night
 
